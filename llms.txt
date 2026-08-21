@@ -2,9 +2,16 @@
 
 My Standpoint is an independent, perception-led brand strategy consultancy based in New Delhi and working remotely with global clients.
 
-## Focus
+## Primary pages
 
-Brand positioning, consumer psychology, perception reviews, launch strategy, communication and content direction, founder and leadership positioning, media advisory, and cross-market strategy.
+- [Home](https://mystandpoint.in/): Positioning, approach, observations, practice and contact details.
+- [Brand Perception Review](https://mystandpoint.in/brand-perception-review/): Reviews communication, website, content, social media, audience alignment and trust signals.
+- [Brand Positioning](https://mystandpoint.in/brand-positioning/): Defines where the brand stands, how it differs and how it should be understood.
+- [Brand Launch Strategy](https://mystandpoint.in/brand-launch-strategy/): Launch, go-to-market, narrative and communication direction.
+- [Communication and Content](https://mystandpoint.in/communication-content/): Communication direction, content themes, social media planning and editorial structure.
+- [Founder and Leadership Positioning](https://mystandpoint.in/founder-leadership-positioning/): Credible public positioning grounded in truthful experience.
+- [Media Advisory](https://mystandpoint.in/media-advisory/): Independent guidance on media strategy, channels, investment and campaign effectiveness.
+- [Cross-Market Strategy](https://mystandpoint.in/cross-market-strategy/): Positioning and communication adaptation across markets and cultures.
 
 ## Approach
 
