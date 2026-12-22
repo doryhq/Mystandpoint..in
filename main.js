@@ -17,6 +17,7 @@
       burger.setAttribute('aria-expanded', open ? 'true' : 'false');
       burger.firstElementChild.textContent = open ? 'Close' : 'Menu';
       de.classList.toggle('menu-lock', open);
+      $$('main,footer,.skip-link,.bar-in > :not(.burger)').forEach(function(el){el.inert=open});
       if (open) { mnav.removeAttribute('inert'); links[0].focus(); }
       else { mnav.setAttribute('inert', ''); }
     };
@@ -24,37 +25,13 @@
     burger.addEventListener('click', function () { setMenu(!mnav.classList.contains('open')); });
     links.forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
     d.addEventListener('keydown', function (e) {
+      if(e.key==='Tab' && mnav.classList.contains('open')){
+        if(!e.shiftKey && d.activeElement===links[links.length-1]){e.preventDefault();burger.focus()}
+        else if(e.shiftKey && d.activeElement===burger){e.preventDefault();links[links.length-1].focus()}
+      }
       if (e.key === 'Escape' && mnav.classList.contains('open')) { setMenu(false); burger.focus(); }
     });
-    matchMedia('(min-width:960px)').addEventListener('change', function (m) { if (m.matches) setMenu(false); });
-  }
-
-  /* ---- scroll hairline + active link ---- */
-  var sprog = $('#sprog');
-  if (sprog) {
-    var tick = false;
-    var upd = function () {
-      var m = de.scrollHeight - innerHeight;
-      sprog.style.transform = 'scaleX(' + (m > 0 ? Math.min(scrollY / m, 1) : 0) + ')';
-      tick = false;
-    };
-    addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
-    upd();
-  }
-  var navLinks = $$('.bar-links a[href^="/#"]');
-  if (navLinks.length && 'IntersectionObserver' in window) {
-    var map = {};
-    navLinks.forEach(function (a) { map[a.getAttribute('href').slice(2)] = a; });
-    var so = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        if (e.isIntersecting) {
-          navLinks.forEach(function (a) { a.removeAttribute('aria-current'); });
-          var a = map[e.target.id]; if (a) a.setAttribute('aria-current', 'true');
-        }
-      });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    Object.keys(map).forEach(function (id) { var el = d.getElementById(id); if (el) so.observe(el); });
-    addEventListener('scroll', function () { if (scrollY < 200) navLinks.forEach(function (a) { a.removeAttribute('aria-current'); }); }, { passive: true });
+    matchMedia('(min-width:1121px)').addEventListener('change', function (m) { if (m.matches) setMenu(false); });
   }
 
   /* ---- reveal ---- */
@@ -121,17 +98,6 @@
     }
   }
 
-  /* ---- vague to clear ---- */
-  var vc = $('#vc'), vcb = $('#vcBtn');
-  if (vc && vcb) {
-    vc.classList.add('show-vague');
-    vcb.addEventListener('click', function () {
-      var vague = vc.classList.toggle('show-vague');
-      vcb.textContent = vague ? 'Make it clear' : 'Show the vague version';
-      vcb.setAttribute('aria-pressed', vague ? 'false' : 'true');
-    });
-  }
-
   /* ---- standpoints carousel ---- */
   var rail = $('#rail');
   if (rail) {
@@ -187,9 +153,9 @@
     pick.hidden = false;
     var out = $('#pickOut'), says = $('#pickSays');
     var data = {
-      call: ['Brand Advisory Call', 'A 60 minute conversation to find out what is going on and what to do first.'],
-      check: ['Brand Check-up', 'We talk to customers, read reviews and study competitors, then show you where the gap is.'],
-      found: ['Brand Foundation', 'A clear position, a brand guide and briefs for your designers.'],
+      call: ['Brand Advisory Call', 'A fresh view of your question and what to do first.'],
+      check: ['Brand Check-up', 'Understand what makes customers hesitate and what to address first.'],
+      found: ['Brand Foundation', 'A clear reason to choose your brand and a consistent way to explain it.'],
       part: ['Brand Partner', 'Steady monthly guidance for a brand that is already running.']
     };
     var cardsPk = $$('.pk');
@@ -239,6 +205,12 @@
 })();
 
 (function(){
+document.querySelectorAll('a[href^="mailto:"]').forEach(link=>{
+ link.addEventListener('click',()=>{
+ const help=document.querySelector('#emailHelp');
+ if(help){help.hidden=false;help.querySelector('button').focus()}
+ })
+});
 const mode=document.querySelector('.theme'),root=document.documentElement;
 if(mode){
  mode.hidden=false;
@@ -260,4 +232,12 @@ if(deck&&window.HTMLDialogElement){
  c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}}
  })
 }
+})();
+
+(()=>{const help=document.getElementById('emailHelp');if(!help)return;
+let trigger;
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="mailto:"]');if(a)trigger=a});
+const close=()=>{help.hidden=true;trigger?.focus()};
+help.querySelector('button').addEventListener('click',close);
+document.addEventListener('keydown',e=>{if(!help.hidden&&e.key==='Escape')close()});
 })();
