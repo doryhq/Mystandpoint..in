@@ -161,21 +161,18 @@
       call: ['Brand Advisory Call', 'A fresh view of your question and what to do first.'],
       check: ['Brand Check-up', 'Understand what makes customers hesitate and what to address first.'],
       found: ['Brand Foundation', 'A clear reason to choose your brand and a consistent way to explain it.'],
-      part: ['Brand Partner', 'Steady monthly guidance for a brand that is already running.']
+      part: ['Brand Partner', 'Monthly guidance on campaigns, launches and brand decisions.']
     };
     var cardsPk = $$('.pk');
     var evalPick = function () {
       var a = ($('input[name=q1]:checked', pick) || {}).value, b = ($('input[name=q2]:checked', pick) || {}).value;
       if (!a || !b) return;
-      var key;
-      if (a === 'unsure') key = 'call';
-      else if (b === 'wrong') key = 'check';
-      else if (b === 'position') key = 'found';
-      else key = a === 'running' ? 'part' : 'found';
+      var key = {decision:'call', wrong:'check', position:'found', monthly:'part'}[b];
+      if (!key) return;
       says.innerHTML = '';
       says.appendChild(d.createTextNode('We suggest the '));
       var bb = d.createElement('b'); bb.textContent = data[key][0]; says.appendChild(bb);
-      says.appendChild(d.createTextNode('. ' + data[key][1]));
+      says.appendChild(d.createTextNode('. ' + (a === 'idea' ? {call:'Talk through a launch decision before committing your budget.',check:'Find out where early customers or prospective buyers have doubts.',found:'Define who your launch is for and why they would switch.',part:'Get monthly guidance as you launch and learn from early buyers.'}[key] : data[key][1])));
       $$('[data-pick]', out).forEach(function (el) { el.hidden = el.getAttribute('data-pick') !== key; });
       out.hidden = false;
       cardsPk.forEach(function (c) { c.classList.toggle('on', c.getAttribute('data-key') === key); });
@@ -219,4 +216,3 @@ if(deck&&window.HTMLDialogElement){
  })
 }
 })();
-
