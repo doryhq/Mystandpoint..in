@@ -62,7 +62,7 @@
       handle.style.left = p + '%';
       sharp.style.clipPath = 'inset(0 ' + (100 - p) + '% 0 0)';
       cmp.setAttribute('aria-valuenow', Math.round(p));
-      cmp.setAttribute('aria-valuetext', p >= 50 ? 'Clearer positioning shown' : 'Current perception shown');
+      cmp.setAttribute('aria-valuetext', (p > 6 ? sharp.innerText : '') + ' ' + (p < 94 ? cmp.querySelector('.blur-side').innerText : ''));
     };
     var fromX = function (x) { var r = cmp.getBoundingClientRect(); setPct((x - r.left) / r.width * 100); };
     cmp.addEventListener('pointerdown', function (e) {
@@ -81,23 +81,28 @@
       if (v !== null) { e.preventDefault(); cmp.classList.remove('intro'); setPct(v); }
     });
     ['before','after'].forEach(function(id,i){d.getElementById(id).onclick=function(){cmp.classList.remove('intro');setPct(i?94:6)}});
-    var mobile = innerWidth <= 600, rest = mobile ? 88 : 50;
-    setPct(mobile ? 12 : 36);
-    if (reduced) setPct(rest);
-    else {
-      var run = function () {
-        cmp.classList.add('intro');
-        requestAnimationFrame(function () { requestAnimationFrame(function () { setPct(mobile ? 88 : 64); }); });
-        setTimeout(function () { setPct(rest); }, 1250);
-        setTimeout(function () { cmp.classList.remove('intro'); }, 2400);
+    setPct(innerWidth <= 760 ? 6 : 50);
+    const cases = [["Jewellery", "“Exclusive designs. Lower making charges.”", "“Will anyone else wear this necklace at my wedding?”", "The jeweller is explaining the price. The bride is picturing the photographs.", "Invite her to bring a detail from her wedding outfit. Sketch two ways to work it into the necklace and explain which details can be made just for her."], ["FMCG", "“High in protein. No preservatives.”", "“Will my child finish it?”", "Nutrition may get the snack into the lunchbox. Taste decides whether it comes home again.", "Offer a small tasting pack before asking parents to buy a month’s supply. Show the ingredients on the front and let the child choose a favourite flavour."], ["Skincare", "“A more powerful formula.”", "“What if my skin reacts?”", "The promise of a stronger product can be the very thing that makes someone hesitate.", "Explain who the formula suits and where it fits in an existing routine. Offer a trial size and make the ingredient list easy to find before checkout."]];
+    const controls=document.querySelectorAll('[data-case]');
+    controls.forEach(button=>button.onclick=()=>{
+      controls.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+      const [category,brand,customer,reading,action]=cases[button.dataset.case];
+      cmp.querySelector('.blur-side h3').textContent=brand;
+      sharp.querySelector('h3').textContent=customer;
+      const notes=document.querySelectorAll('.readout p');
+      notes[0].textContent=reading; notes[1].textContent=action;
+      setPct(innerWidth <= 760 ? 6 : 50);
+    });
+    const flip=document.querySelector('.turn');
+    if(flip){
+      const sides=flip.querySelectorAll('.face');
+      const show=back=>{
+        flip.setAttribute('aria-pressed',String(back));
+        flip.setAttribute('aria-label',(back?sides[1]:sides[0]).innerText);
       };
-      if ('IntersectionObserver' in window) {
-        var go = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { go.disconnect(); run(); } }, { threshold: 0.5 });
-        go.observe(cmp);
-      } else run();
+      show(false);flip.onclick=()=>show(flip.getAttribute('aria-pressed')!=='true');
     }
   }
-
   /* ---- standpoints carousel ---- */
   var rail = $('#rail');
   if (rail) {
@@ -178,19 +183,6 @@
     pick.addEventListener('change', evalPick);
   }
 
-  /* ---- copy email ---- */
-  $$('[data-copy]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var msg = $('#copied'), done = function () {
-        if (!msg) return; msg.textContent = 'Copied'; setTimeout(function () { msg.textContent = ''; }, 2000);
-      };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(EMAIL).then(done, function () { if (msg) msg.textContent = 'Please copy: ' + EMAIL; });
-      } else if (msg) msg.textContent = 'Please copy: ' + EMAIL;
-    });
-  });
-  $$('[data-copy]').forEach(function (b) { b.hidden = false; });
-
   /* ---- soft glow (mouse only) ---- */
   if (matchMedia('(pointer:fine)').matches && !reduced) {
     var g = $('#glow');
@@ -205,12 +197,6 @@
 })();
 
 (function(){
-document.querySelectorAll('a[href^="mailto:"]').forEach(link=>{
- link.addEventListener('click',()=>{
- const help=document.querySelector('#emailHelp');
- if(help){help.hidden=false;help.querySelector('button').focus()}
- })
-});
 const mode=document.querySelector('.theme'),root=document.documentElement;
 if(mode){
  mode.hidden=false;
@@ -234,10 +220,3 @@ if(deck&&window.HTMLDialogElement){
 }
 })();
 
-(()=>{const help=document.getElementById('emailHelp');if(!help)return;
-let trigger;
-document.addEventListener('click',e=>{const a=e.target.closest('a[href^="mailto:"]');if(a)trigger=a});
-const close=()=>{help.hidden=true;trigger?.focus()};
-help.querySelector('button').addEventListener('click',close);
-document.addEventListener('keydown',e=>{if(!help.hidden&&e.key==='Escape')close()});
-})();

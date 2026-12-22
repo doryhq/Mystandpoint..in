@@ -475,3 +475,48 @@ h1 .line span{opacity:1;animation-name:arrive}
 @media(max-width:600px){.compare{height:385px}.pane .tag{letter-spacing:.1em}.sec-head{flex-wrap:wrap}.hero-sub{font-size:1.07rem}.mnav a{min-height:44px}}
 @media(prefers-reduced-motion:reduce){.rail .scard:is(:hover,:focus-visible){transform:none}}
 #emailHelp{position:fixed;bottom:1rem;left:50%;transform:translateX(-50%);width:min(94vw,580px);background:var(--bg);color:var(--fg);border:1px solid var(--muted);padding:.75rem 1rem;z-index:100;overflow-wrap:anywhere}#emailHelp button{color:var(--copper);text-decoration:underline;min-height:44px;padding-inline:1rem}
+
+.ms .intro,.intro,.insight{font:500 clamp(1.6rem,3vw,2.5rem)/1.16 var(--serif);max-width:42ch;margin:0 0 2rem;color:var(--fg)}
+.pair,.readout,.endnote{display:grid;grid-template-columns:2fr 3fr;gap:2rem;border-top:1px solid var(--line);padding:2rem 0}
+.pair h2{font:500 clamp(1.65rem,3vw,2.4rem)/1.1 var(--serif)}
+.pair p,.callback,.readout p{font:400 1.15rem/1.55 var(--sans);color:var(--soft);max-width:60ch}
+.callback{margin:1.4rem 0 2rem}.ms .faq{margin-bottom:2rem}
+.choices{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.5rem}
+.choices button{border:1px solid var(--muted);padding:.65rem 1.1rem;border-radius:3rem;color:var(--fg);font:400 1rem var(--sans);min-height:44px}
+.choices button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.readout{margin-top:1.6rem}.readout>div:first-child p{font:500 clamp(1.6rem,2.5vw,2rem)/1.16 var(--serif)}
+.eyeline{display:block;letter-spacing:.14em;font:500 .78rem/1.5 var(--sans);text-transform:uppercase;color:var(--copper);margin-bottom:1rem}
+.turn{display:block;width:100%;text-align:left;perspective:1500px;padding:0;border:0;background:none}
+.faces{display:grid;transform-style:preserve-3d;transition:transform .55s ease}
+.turn[aria-pressed=true] .faces{transform:rotateY(180deg)}
+.face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:clamp(1.6rem,6vw,5rem);background:#173d2b;color:#f4efe6;font:400 1.15rem/1.55 var(--sans)}
+.face .eyeline{color:#edc8a6}.face strong{font:500 clamp(2.15rem,5vw,4.4rem)/1.08 var(--serif);margin:.6rem 0 1.2rem}
+.face span{max-width:54ch}.face.back{transform:rotateY(180deg);background:var(--bg2);color:var(--fg)}.back .eyeline{color:var(--copper)}
+.turnlink{margin-top:2rem;font-size:1rem;border-bottom:1px solid}.insight{margin-top:2rem}
+.endnote{grid-template-columns:2fr 1fr;align-items:center}.endnote>div:last-of-type a{display:block;width:fit-content;font-size:1.12rem;margin:.4rem 0}.endnote>p{grid-column:1/-1;font-size:.95rem}.endnote a:hover{text-decoration:underline}.endnote p{color:var(--soft)}.endnote .brand{margin-bottom:1rem}
+.photo{width:100%;aspect-ratio:4/5;background-size:204% 204%;background-repeat:no-repeat}
+dialog .photo{width:44%;margin-bottom:1rem}dialog .scard{display:flex;gap:.8rem;clear:both}dialog button{position:sticky;top:0;background:var(--bg);z-index:3}
+.rail .scard .take{font-size:1.25rem}.rail .scard p{font-size:1.03rem}
+#gap .compare{height:clamp(350px,34vw,460px)}
+#gap .pane h3{font-size:clamp(1.75rem,3.45vw,3.3rem)}
+#gap .pane.sharp-side{padding:0 54% 0 5%}#gap .pane.blur-side{padding:0 5% 0 55%}
+@media(max-width:760px){
+.pair,.readout,.endnote{grid-template-columns:1fr;gap:1rem}.readout{gap:2rem}
+#gap .pane.sharp-side{padding:0 16% 0 4%}#gap .pane.blur-side{padding:0 4% 0 16%}
+#gap .gaptools{display:flex;justify-content:center;gap:1rem}.choices button{font-size:.9rem;padding:.55rem .78rem}
+#gap .pane .tag{letter-spacing:.08em}#gap .compare{height:310px}
+}
+@media(prefers-reduced-motion:reduce){.faces{transition:none}}
+html:not(.js) .face{grid-area:auto;transform:none}html:not(.js) :is(.turnlink,.choices){display:none}
+.shot0{background-image:url(/observations-0.jpg);background-position:1% 1%}
+.shot1{background-image:url(/observations-0.jpg);background-position:99% 1%}
+.shot2{background-image:url(/observations-0.jpg);background-position:1% 99%}
+.shot3{background-image:url(/observations-0.jpg);background-position:99% 99%}
+.shot4{background-image:url(/observations-1.jpg);background-position:1% 1%}
+.shot5{background-image:url(/observations-1.jpg);background-position:99% 1%}
+.shot6{background-image:url(/observations-1.jpg);background-position:1% 99%}
+.shot7{background-image:url(/observations-1.jpg);background-position:99% 99%}
+.ms>h2{font:500 clamp(2.1rem,5vw,4rem)/1.06 var(--serif)}
+html:not(.js) #gap .compare{height:auto}
+.endnote>div{min-width:0}.endnote a{overflow-wrap:anywhere}
+@media(max-width:760px){#gap .pane h3{max-width:100%}}
