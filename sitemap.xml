@@ -1,11 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://mystandpoint.in/</loc><lastmod>2026-08-21</lastmod><changefreq>monthly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://mystandpoint.in/brand-perception-review/</loc><lastmod>2026-08-21</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://mystandpoint.in/brand-positioning/</loc><lastmod>2026-08-21</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://mystandpoint.in/brand-launch-strategy/</loc><lastmod>2026-08-21</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://mystandpoint.in/communication-content/</loc><lastmod>2026-08-21</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://mystandpoint.in/founder-leadership-positioning/</loc><lastmod>2026-08-21</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://mystandpoint.in/media-advisory/</loc><lastmod>2026-08-21</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://mystandpoint.in/cross-market-strategy/</loc><lastmod>2026-08-21</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://mystandpoint.in/</loc><lastmod>2026-12-22</lastmod><priority>1.0</priority></url>
+  <url><loc>https://mystandpoint.in/brand-advisory-call/</loc><lastmod>2026-12-22</lastmod><priority>0.9</priority></url>
+  <url><loc>https://mystandpoint.in/brand-check-up/</loc><lastmod>2026-12-22</lastmod><priority>0.9</priority></url>
+  <url><loc>https://mystandpoint.in/brand-foundation/</loc><lastmod>2026-12-22</lastmod><priority>0.9</priority></url>
+  <url><loc>https://mystandpoint.in/brand-partner/</loc><lastmod>2026-12-22</lastmod><priority>0.9</priority></url>
+  <url><loc>https://mystandpoint.in/how-we-work/</loc><lastmod>2026-12-22</lastmod><priority>0.4</priority></url>
+  <url><loc>https://mystandpoint.in/terms/</loc><lastmod>2026-12-22</lastmod><priority>0.4</priority></url>
+  <url><loc>https://mystandpoint.in/privacy/</loc><lastmod>2026-12-22</lastmod><priority>0.4</priority></url>
+<url><loc>https://mystandpoint.in/packages/</loc></url>
+<url><loc>https://mystandpoint.in/standpoints/</loc></url>
+<url><loc>https://mystandpoint.in/contact/</loc></url>
 </urlset>
