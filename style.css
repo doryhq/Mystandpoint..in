@@ -437,3 +437,7 @@ h1 .line span{opacity:1;animation-name:arrive}
 .bar .bar-cta{font-size:.75rem}.btn{gap:.6rem}.hero h1 .line>span{animation-name:arrive}.contact h1{max-width:22ch}.pk .more{margin-top:auto}
 @media(max-width:360px){.bar-in{padding:0 7px;gap:3px}.bar .bar-cta{padding-inline:7px;letter-spacing:0}.bar .logo-img{width:84px}.bar .burger{letter-spacing:0}}
 @media(prefers-reduced-motion:reduce){.hero h1 .line>span{animation:none}}
+
+.foot-legal,.contact .fine{font-size:max(.9rem,15px);line-height:1.55}
+@media(max-width:959px){.bar-links+.bar-cta{margin-left:auto}}
+@media(max-width:355px){.bar .logo-img{width:76px}.bar-in{gap:2px}}
